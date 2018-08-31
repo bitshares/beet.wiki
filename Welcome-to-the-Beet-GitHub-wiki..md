@@ -4,6 +4,8 @@ This wiki will be slowly filled with end-user information as well as development
 
 ## Contents
 
-1. https://github.com/bitshares/beet/wiki/Beet-Maintainers'-Handbook---1.-Preparation-for-adding-new-API-methods
+### Beet Maintainers' Handbook 
+
+1. [Preparation for adding new API methods](https://github.com/bitshares/beet/wiki/Beet-Maintainers'-Handbook---1.-Preparation-for-adding-new-API-methods)
 
 
