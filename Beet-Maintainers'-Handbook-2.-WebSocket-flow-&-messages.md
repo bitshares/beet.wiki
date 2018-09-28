@@ -108,3 +108,53 @@ Response:
 }
 ```
 
+In either case, (authentication of previously linked client or authentication & linking for the first time) we now have an agreed upon HOTP key , the client holding the id of the next request it will make to Beet and Beet holding its hash.
+
+From now on, the client can make API requests to Beet that are AES encrypted, each time providing the hash of the next request's id like so:
+
+First the client generates the random request id for the API call AFTER this one and builds the request object:
+```
+{
+    "method": <api_call_name>,
+    "params": <params_object>,
+    "next_hash": <hex_string_of_next_id_hash>
+}
+```
+
+Taking the previously calculated/stored id, we generate an OTP and use it to AES encrypt this object.
+
+The final request object is thus:
+
+```
+
+{
+   "id": <request_id>,
+   "type": "api",
+   "payload": <AES_encrypted_object>
+}
+```
+
+Beet can then derive the OTP from the request id and decrypt the payload. It performs the action, stores the next id's hash and returns an encrypted response to the client like so
+
+```
+{
+     "id": <same_id_as_request>,
+     "error": false,
+     "payload": <AES_encrypted_object>
+}
+```
+Above, payload object is API call dependent. Usually includes txID when Beet is asked to sign and broadcast something.
+
+Apart from the above, all error responses are returned unencrypted in the following format:
+
+```
+{
+     "id": <same_id_as_request>,
+     "error": true,
+     "payload": {
+         "message": <error_msg>
+     }
+}
+```
+
+(NOTE: Rejected operations are not treated as errors)
