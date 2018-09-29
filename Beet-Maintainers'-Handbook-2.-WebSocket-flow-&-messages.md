@@ -88,12 +88,13 @@ Therefore our next call should be a 'link' request like so:
                     This parameter is a hint for Beet as to what kind of graphene account this app requires. Currently
                     supporting only BitShares.
                   */
+                  "pubkey": <public_key_of_randomly_generated_private_key>
                   "next_hash": <hex_string_of_next_id_hash>                  
               }
 }
 ```
 
-Beet, upon receiving a `'link'` request, will prompt the user to select an account to use with that app. Once an account has been selected, Beet can calculate the apphash which is used as the HOTP secret and store it along with the hash of the next id.
+Beet, upon receiving a `'link'` request, will prompt the user to select an account to use with that app. Once an account has been selected, Beet can calculate the apphash which is used as an identifier from then on. It will also generate a keypair and use the public key of the client along with the private key to generate a shared secret key via ECDH that will be used as the HOTP secret. The secret is then stored along with the hash of the next id and the rest of the client details with apphash as the primary key. Beet responds with its own public key so the client can generate and store the shared secret as well.
 
 Response:
 ```
@@ -103,7 +104,8 @@ Response:
      "payload": {
         "authenticate": true,
         "link": true,
-        "account_id": <account_id>
+        "account_id": <account_id>,
+        "pubkey": <beet_randomly_generated_public_key>
      }
 }
 ```
